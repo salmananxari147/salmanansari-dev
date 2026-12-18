@@ -1,0 +1,316 @@
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+}
+
+.work-card:hover,
+.work-card:focus-within {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), var(--glow);
+}
+
+/* Media Mockup Container */
+.work-card__media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #080a10;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+/* Browser Mockup Top Bar */
+.work-card__mock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 0.75rem;
+  background: #0d1017;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  user-select: none;
+}
+
+.work-card__mock-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mock-dot--red { background: #ff5f56; }
+.mock-dot--yellow { background: #ffbd2e; }
+.mock-dot--green { background: #27c93f; }
+
+.work-card__mock-address {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  max-width: 60%;
+}
+
+.mock-lock {
+  color: #22c55e;
+  flex-shrink: 0;
+}
+
+.mock-domain {
+  font-family: monospace;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.work-card__mock-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mock-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: mock-pulse 1.8s infinite;
+}
+
+@keyframes mock-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.mock-status-text {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #22c55e;
+  letter-spacing: 0.05em;
+}
+
+/* Viewport with Auto-scrolling on Hover & Mobile In-View */
+.work-card__viewport {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #06070b;
+}
+
+.work-card__scroll-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+  transform: translateY(0);
+  transition: transform 1.2s var(--ease-out);
+  will-change: transform;
+}
+
+/* When hover on desktop, scroll smoothly like a website video recording */
+.work-card:hover .work-card__scroll-img,
+.work-card:focus-within .work-card__scroll-img {
+  transform: translateY(calc(-100% + 220px));
+  transition: transform 14s cubic-bezier(0.32, 0.08, 0.68, 0.92);
+}
+
+/* Auto-scroll smoothly on mobile/touch when scrolled into view */
+@media (hover: none), (max-width: 900px) {
+  .work-card.is-inview .work-card__scroll-img {
+    transform: translateY(calc(-100% + 220px));
+    transition: transform 14s cubic-bezier(0.32, 0.08, 0.68, 0.92);
+  }
+
+  .work-card.is-inview .work-card__scrubber-fill {
+    width: 100%;
+    transition: width 14s linear;
+  }
+
+  .work-card.is-inview .work-card__media-badge {
+    background: rgba(249, 115, 22, 0.95);
+    color: #ffffff;
+  }
+}
+
+/* Video Player Scrubber Bar */
+.work-card__scrubber {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 5;
+}
+
+.work-card__scrubber-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #f97316, #22d3ee);
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.8);
+  transition: width 0.5s ease;
+}
+
+.work-card:hover .work-card__scrubber-fill {
+  width: 100%;
+  transition: width 14s linear;
+}
+
+.work-card__media-badge {
+  position: absolute;
+  top: 2.45rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(9, 10, 15, 0.88);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  color: #ff8a3d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  z-index: 6;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.work-card:hover .work-card__media-badge {
+  background: rgba(249, 115, 22, 0.95);
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+/* Card Body */
+.work-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.4rem 1.4rem 5.4rem;
+}
+
+.work-card__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.work-card__title a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.work-card__title a:hover {
+  color: var(--accent);
+}
+
+.work-card__desc {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.work-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.15rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.work-card__stack li {
+  padding: 0.24rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  color: var(--text-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.work-card__actions {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1.2rem;
+  left: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.work-card__btn-live {
+  min-height: 2.35rem;
+  padding: 0.35rem 1.15rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+}
+
+.work-card__go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin-left: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface-glass);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+
+.work-card__go:hover {
+  transform: translateX(3px);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card,
+  .work-card__scroll-img,
+  .work-card__scrubber-fill,
+  .work-card__go {
+    transition: none !important;
+    transform: none !important;
+  }
+}

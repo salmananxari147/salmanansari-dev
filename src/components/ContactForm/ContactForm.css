@@ -1,0 +1,81 @@
+.form-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--card);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.75rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.8rem;
+  background: var(--surface);
+  font-size: 1rem;
+  transition: border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  outline: none;
+}
+
+.field span,
+.form-note.is-error {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.form-note {
+  color: var(--success);
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+
+.sent-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  background: color-mix(in srgb, var(--ink) 62%, transparent);
+}
+
+.sent-pop__card {
+  display: grid;
+  gap: 0.7rem;
+  width: min(100%, 22rem);
+  padding: 1.3rem 1.25rem 1.2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.2rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.sent-pop__card h2 {
+  font-size: 1.45rem;
+}
+
+.sent-pop__card p {
+  color: var(--text-muted);
+}
+
+.sent-pop__card .btn {
+  justify-self: start;
+}

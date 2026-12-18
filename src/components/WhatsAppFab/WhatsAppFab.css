@@ -1,0 +1,14 @@
+.wa-fab {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #1f8f4e;
+  color: #f4fff7;
+  box-shadow: var(--shadow-soft);
+}
+
+.wa-fab:hover {
+  color: #fff;
+}

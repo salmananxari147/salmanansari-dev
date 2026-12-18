@@ -1,0 +1,137 @@
+/*
+  Design tokens.
+  Studio palette: obsidian ink, warm sunset orange & amber, refined subtle glow.
+*/
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ink: #090a0f;
+  --surface: #10131b;
+  --surface-raised: #161b26;
+  --surface-glass: rgba(16, 19, 27, 0.78);
+  --text: #eef1f7;
+  --text-muted: #9aa3b5;
+  --text-soft: #6f788c;
+  --line: rgba(238, 241, 247, 0.09);
+  --line-strong: rgba(238, 241, 247, 0.16);
+
+  --accent: #f97316;
+  --accent-2: #fb923c;
+  --accent-text: #ff8a3d;
+  --accent-soft: rgba(249, 115, 22, 0.14);
+  --on-accent: #ffffff;
+
+  --success: #3ddc97;
+  --danger: #ff6b7a;
+  --warning: #f5c16c;
+
+  --gradient-accent: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  --gradient-text: linear-gradient(115deg, #ffffff 15%, #f97316 65%, #fb923c 100%);
+  --glow: 0 8px 24px rgba(249, 115, 22, 0.16);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.32);
+
+  --nav-bg: rgba(9, 10, 15, 0.72);
+  --card: #12151f;
+  --card-hover: #181d2b;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --ink: #f7f8fc;
+  --surface: #ffffff;
+  --surface-raised: #edf1f7;
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --text: #11141c;
+  --text-muted: #4e5566;
+  --text-soft: #6c7385;
+  --line: rgba(18, 20, 28, 0.09);
+  --line-strong: rgba(18, 20, 28, 0.16);
+
+  --accent: #ea580c;
+  --accent-2: #f97316;
+  --accent-text: #c2410c;
+  --accent-soft: rgba(234, 88, 12, 0.12);
+  --on-accent: #ffffff;
+
+  --success: #0f9f6e;
+  --danger: #d1263f;
+  --warning: #b7791f;
+
+  --gradient-accent: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  --gradient-text: linear-gradient(115deg, #11141c 15%, #c2410c 70%, #ea580c 100%);
+  --glow: 0 6px 20px rgba(234, 88, 12, 0.14);
+  --shadow: 0 24px 50px rgba(18, 20, 28, 0.09);
+  --shadow-soft: 0 10px 24px rgba(18, 20, 28, 0.06);
+
+  --nav-bg: rgba(247, 248, 252, 0.82);
+  --card: #ffffff;
+  --card-hover: #f5f7fc;
+}
+
+:root {
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  --text-xl: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  --text-2xl: clamp(1.85rem, 1.2rem + 2.2vw, 2.75rem);
+  --text-3xl: clamp(2.4rem, 1.3rem + 3.6vw, 4.5rem);
+
+  --leading-tight: 0.98;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+  --space-10: 8rem;
+
+  --gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --container: 78rem;
+  --container-narrow: 46rem;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 560ms;
+
+  --header-h: 5.6rem;
+  --z-base: 1;
+  --z-nav: 40;
+  --z-overlay: 60;
+  --z-fab: 70;
+  --z-intro: 90;
+
+  --focus-ring: 0 0 0 2px var(--ink), 0 0 0 4px var(--accent-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur: 1ms;
+    --dur-slow: 1ms;
+  }
+}

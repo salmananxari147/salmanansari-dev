@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#12151C"/>
+  <circle cx="580" cy="90" r="78" fill="#6C63FF" opacity="0.45"/>
+  <circle cx="160" cy="420" r="100" fill="#22D3EE" opacity="0.18"/>
+  <rect x="48" y="150" width="280" height="150" rx="24" fill="#1C2130"/>
+  <rect x="72" y="178" width="120" height="16" rx="8" fill="#22D3EE"/>
+  <rect x="72" y="210" width="200" height="10" rx="5" fill="#E8EAF0" opacity="0.25"/>
+  <rect x="300" y="190" width="420" height="220" rx="28" fill="#6C63FF" opacity="0.9"/>
+  <text x="48" y="92" fill="#E8EAF0" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700">Junaid Brothers E-Commerce</text>
+  <text x="48" y="124" fill="#A3A9B8" font-family="Segoe UI, sans-serif" font-size="16">PHP · MySQL · JavaScript · Bootstrap 5 · REST API · Auth</text>
+</svg>

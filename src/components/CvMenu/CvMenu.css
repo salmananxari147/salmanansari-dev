@@ -1,0 +1,40 @@
+.cv-menu {
+  position: relative;
+}
+
+.cv-menu__list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  display: grid;
+  min-width: 13.5rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.cv-menu__list a {
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.65rem;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cv-menu__list a:hover {
+  background: var(--accent-soft);
+}
+
+.hero .cv-menu__list {
+  top: auto;
+  bottom: calc(100% + 0.4rem);
+}
+
+@media (max-width: 760px) {
+  .resume-head .cv-menu__list {
+    width: 100%;
+  }
+}

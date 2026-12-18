@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+src/generated
+api/knowledge.json
+.DS_Store
+*.local
+.vscode

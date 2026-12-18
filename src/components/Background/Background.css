@@ -1,0 +1,66 @@
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+}
+
+html[data-intro='done'] .site-bg,
+html[data-intro='reduce'] .site-bg {
+  opacity: 1;
+  transition: opacity 0.7s linear;
+}
+
+.site-bg__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.09;
+  animation: aurora 32s var(--ease-in-out) infinite alternate;
+}
+
+.site-bg__blob--a {
+  width: min(46vw, 520px);
+  aspect-ratio: 1;
+  top: -8%;
+  left: -6%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent), transparent 68%);
+}
+
+.site-bg__blob--b {
+  width: min(38vw, 420px);
+  aspect-ratio: 1;
+  right: -8%;
+  top: 18%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 45%, transparent), transparent 70%);
+  animation-duration: 38s;
+  animation-delay: -8s;
+}
+
+.site-bg__blob--c {
+  width: min(42vw, 480px);
+  aspect-ratio: 1;
+  left: 24%;
+  bottom: -18%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%);
+  animation-duration: 44s;
+}
+
+.site-bg__net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+}
+
+@keyframes aurora {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(3%, -4%, 0) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-bg__blob { animation: none; }
+}

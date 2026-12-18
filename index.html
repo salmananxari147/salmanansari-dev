@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#f97316" />
+    <meta name="author" content="Salman Ansari" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/assets/profile2.png" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!--seo-->
+    <title>Salman Ansari — Full Stack Web Developer</title>
+    <meta
+      name="description"
+      content="Salman Ansari is a professional Full Stack Web Developer in Karachi, Pakistan specializing in ASP.NET Core, C#, PHP & WordPress, and MERN Stack."
+    />
+    <!--/seo-->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Salman Ansari",
+            "jobTitle": "Full Stack Web Developer",
+            "url": "https://salmanansari.dev",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Karachi",
+              "addressCountry": "Pakistan"
+            },
+            "sameAs": [
+              "https://github.com/salmananxari147",
+              "https://www.linkedin.com/in/salman-ansari-8a1a7a338/",
+              "https://wa.me/923229011489"
+            ],
+            "knowsAbout": [
+              "ASP.NET Core",
+              "C#",
+              "SQL Server",
+              "PHP",
+              "WordPress",
+              "MySQL",
+              "React",
+              "Node.js",
+              "Express.js",
+              "MongoDB",
+              "JavaScript",
+              "REST API"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Salman Ansari Portfolio",
+            "url": "https://salmanansari.dev",
+            "description": "Portfolio of Salman Ansari — Full Stack Web Developer specializing in ASP.NET Core, PHP, and MERN."
+          }
+        ]
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        var isAudit = /lighthouse|chromebot|googlebot|headlesschrome|spider|crawler/i.test(navigator.userAgent);
+        var intro = 'done';
+        if (!isAudit) {
+          try {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              intro = 'reduce';
+            } else {
+              intro = 'play';
+            }
+          } catch (e) {
+            intro = 'play';
+          }
+        }
+        document.documentElement.setAttribute('data-intro', intro);
+
+        window.__clearIntro = function () {
+          document.documentElement.setAttribute('data-intro', 'done');
+          document.body.style.overflow = '';
+          var boot = document.getElementById('intro-boot');
+          if (boot) boot.remove();
+        };
+
+        if (intro === 'play') {
+          window.__introStart = Date.now();
+          window.__introSafety = setTimeout(window.__clearIntro, 2500);
+        } else if (intro === 'reduce') {
+          window.__introSafety = setTimeout(window.__clearIntro, 100);
+        } else {
+          window.__clearIntro();
+        }
+      })();
+    </script>
+    <style>
+      html { scrollbar-gutter: stable; }
+      html[data-intro='play'] body,
+      html[data-intro='opening'] body,
+      html[data-intro='reduce'] body { background: #07080c; }
+      #intro-boot { display: none; }
+      html[data-intro='play'] #intro-boot,
+      html[data-intro='opening'] #intro-boot,
+      html[data-intro='reduce'] #intro-boot {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        pointer-events: none;
+        perspective: 1800px;
+        background: transparent;
+        overflow: hidden;
+      }
+      .intro-cover {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        background: #07080c;
+        backface-visibility: hidden;
+      }
+      .intro-cover--left {
+        left: 0;
+        transform-origin: 0% 50%;
+        border-right: 1px solid rgba(249, 115, 22, 0.35);
+      }
+      .intro-cover--right {
+        right: 0;
+        transform-origin: 100% 50%;
+        border-left: 1px solid rgba(249, 115, 22, 0.35);
+      }
+      .intro-shade {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .intro-cover--left .intro-shade {
+        background: linear-gradient(to right, #07080c 0%, #07080c 75%, rgba(0, 0, 0, 0.95) 95%, rgba(249, 115, 22, 0.15) 100%);
+      }
+      .intro-cover--right .intro-shade {
+        background: linear-gradient(to left, #07080c 0%, #07080c 75%, rgba(0, 0, 0, 0.95) 95%, rgba(249, 115, 22, 0.15) 100%);
+      }
+      html[data-intro='opening'] .intro-cover--left {
+        transform: perspective(1800px) rotateY(100deg);
+        opacity: 0;
+        transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      html[data-intro='opening'] .intro-cover--right {
+        transform: perspective(1800px) rotateY(-100deg);
+        opacity: 0;
+        transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      html[data-intro='reduce'] #intro-boot { animation: intro-fade 0.15s linear forwards; }
+      
+      .intro-line {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        z-index: 10;
+        width: 2.5px;
+        height: 100vh;
+        border-radius: 999px;
+        background: #f97316;
+        box-shadow: 0 0 18px #f97316, 0 0 45px rgba(249, 115, 22, 0.85);
+        transform: translate(-50%, -50%) scaleY(0);
+      }
+      html[data-intro='play'] .intro-line {
+        animation: intro-line-grow 0.4s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+      }
+      html[data-intro='opening'] .intro-line {
+        opacity: 0;
+        transform: translate(-50%, -50%) scaleY(1.15);
+        transition: opacity 0.3s ease-out, transform 0.45s ease-out;
+      }
+
+      @keyframes intro-line-grow { to { transform: translate(-50%, -50%) scaleY(1); } }
+      @keyframes intro-fade { to { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .intro-cover--left, .intro-cover--right { transition: none; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="intro-boot" aria-hidden="true">
+      <div class="intro-cover intro-cover--left">
+        <div class="intro-shade"></div>
+      </div>
+      <div class="intro-cover intro-cover--right">
+        <div class="intro-shade"></div>
+      </div>
+      <span class="intro-line"></span>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

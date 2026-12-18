@@ -1,0 +1,67 @@
+.why-grid {
+  margin-top: 1.5rem;
+}
+
+.why-card {
+  height: 100%;
+  padding: 1.15rem 1.15rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent 42%),
+    var(--card);
+  transition:
+    transform 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+}
+
+.why-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent-2) 40%, var(--line));
+  box-shadow: var(--glow);
+}
+
+.why-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent-text);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.why-card__top svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.why-card h3 {
+  margin-top: 0.85rem;
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.why-card p {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-card {
+    transition: none;
+  }
+
+  .why-card:hover {
+    transform: none;
+  }
+}
